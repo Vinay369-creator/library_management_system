@@ -1,0 +1,28 @@
+<title>Edit Student</title>
+{% extends 'base.html' %}
+
+<body>
+{% block content %}
+
+<div class="form">
+<form method="POST" action=""  id="edit_student_data">
+    {% csrf_token %}
+    <label>Details</label>
+    <label>Roll Number:</label><br>
+  
+    <label>Book title:</label><br>
+    <input type="text" name="book_name" value={{bookobj.book.book_title}} ><br>
+    <label> Book author:</label><br> 
+    <input type="text" name="book_aut" value={{bookobj.book.book_author}} ><br>
+    <label> Book Pages</label><br> 
+    <input type="number" name="book_pag" value={{bookobj.book.book_pages}} ><br>
+    <label>Book Summary (if)</label><br> 
+    <input type="textarea" name="book_summ" value={{bookobj.book.summary}}><br>
+   
+    <br> <button type="submit" class="btn btn-success">OK</button>
+</form>
+</div>
+{% endblock %}
+</body>
+
+</html>
